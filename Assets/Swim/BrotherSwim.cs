@@ -12,6 +12,7 @@ public class BrotherSwim : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dSpeaker;
     [SerializeField] private PlayerController player;
     [SerializeField] private AudioSource writingEffectsPlayer;
+    [SerializeField] private GameObject removeThis;
 
     private bool gotGoggles = true;
 
@@ -89,6 +90,8 @@ public class BrotherSwim : MonoBehaviour
                 sa.NormalizedTime = Mathf.Lerp(start, end, t / l);
                 yield return null;
             }
+
+            Destroy(removeThis);
 
             t = 0f; l = 3f; start = end; end = sa.Container.Spline.ConvertIndexUnit(8, PathIndexUnit.Knot, PathIndexUnit.Normalized);
             while (t < l)
