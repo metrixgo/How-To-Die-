@@ -12,7 +12,7 @@ public class SwimPlayer : MonoBehaviour
     [SerializeField] private Volume volume;
     private Vignette v;
 
-    private float Speed = 500f;
+    private float Speed = 600f;
     private float WaterY = 0.15f;
 
     private Color seaFog = new Color(0.243f, 0.349f, 0.412f);
@@ -69,7 +69,7 @@ public class SwimPlayer : MonoBehaviour
         if (transform.position.y < WaterY - 0.1f)
         {
             RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, seaFog, Time.deltaTime);
-            RenderSettings.fogDensity = Mathf.Lerp(RenderSettings.fogDensity, 0.1f, Time.deltaTime);
+            RenderSettings.fogDensity = Mathf.Lerp(RenderSettings.fogDensity, 0.05f, Time.deltaTime);
             underwater.volume = Mathf.Lerp(underwater.volume, 0.5f, Time.deltaTime * 2f);
             seaWave.volume = Mathf.Lerp(seaWave.volume, 0.1f, Time.deltaTime * 2f);
             swimFilter.cutoffFrequency = 2000f;
