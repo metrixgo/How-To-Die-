@@ -100,6 +100,14 @@ public class BrotherSwim : MonoBehaviour
                 sa.NormalizedTime = Mathf.Lerp(start, end, t / l);
                 yield return null;
             }
+
+            t = 0f; l = 180f; start = end; end = 1f;
+            while (t < l)
+            {
+                t += Time.deltaTime;
+                sa.NormalizedTime = Mathf.Lerp(start, end, t / l);
+                yield return null;
+            }
         }
     }
 
