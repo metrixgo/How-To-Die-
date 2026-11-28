@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class SwimScene : MonoBehaviour
@@ -94,16 +93,15 @@ public class SwimScene : MonoBehaviour
         sun.intensity = 0.1f;
     }
 
-    private IEnumerator DisplayDialogue(string speaker, string content)
+    public IEnumerator DisplayDialogue(string speaker, string content)
     {
+        dSpeaker.text = speaker;
+        dContent.text = "";
         yield return new WaitForSeconds(0.05f);
         writingEffectsPlayer.Play();
-        dSpeaker.text = speaker;
 
         float t = 0f, gap = 0.05f;
         int idx = 0;
-
-        dContent.text = "";
         while (idx < content.Length)
         {
             t += Time.deltaTime;
