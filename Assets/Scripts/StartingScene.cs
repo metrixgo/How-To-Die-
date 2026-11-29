@@ -15,6 +15,7 @@ public class StartingScene : MonoBehaviour
     private void Start()
     {
         frontScreen.color = startScreenColor;
+        GameManager.Instance.SetCutsceneVolume(1f);
     }
 
     public void Ask()
@@ -41,7 +42,7 @@ public class StartingScene : MonoBehaviour
             t += Time.deltaTime;
             yield return null;
         }
-
+        GameManager.Instance.SetCutsceneVolume(GameManager.Instance.CutSceneVolume);
         SceneManager.LoadScene("HospitalScene");
     }
 

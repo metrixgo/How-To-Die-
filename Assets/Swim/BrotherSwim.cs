@@ -1,7 +1,5 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Splines;
 
 public class BrotherSwim : MonoBehaviour
@@ -13,7 +11,7 @@ public class BrotherSwim : MonoBehaviour
     [SerializeField] private AudioSource writingEffectsPlayer;
     [SerializeField] private GameObject removeThis;
 
-    private bool gotGoggles = true;
+    private bool gotGoggles = false;
 
     private Animator anim;
     private SplineAnimate sa;

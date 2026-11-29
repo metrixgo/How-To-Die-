@@ -43,7 +43,7 @@ public class SwimScene : MonoBehaviour
 
     private IEnumerator Start()
     {
-        /*yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(4f);
         yield return StartCoroutine(GameManager.Instance.DisplayDialogue("Someone knows they¡¯re dying. But they can do nothing."));
         yield return new WaitForSeconds(2f);
         yield return StartCoroutine(GameManager.Instance.DisplayDialogue("They can just watch death walk towards them. Step by step."));
@@ -62,7 +62,7 @@ public class SwimScene : MonoBehaviour
         dScreen.SetActive(false);
         focus.SetActive(true);
         player.CanDo.Move = true;
-        */
+        
         yield return StartCoroutine(GameManager.Instance.ExitCutScene(0f));
     }
 

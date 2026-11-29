@@ -1,16 +1,11 @@
+using System.Collections;
 using UnityEngine;
 
 public class KillerScene : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private IEnumerator Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        yield return new WaitForSeconds(1f);
+        yield return StartCoroutine(GameManager.Instance.DisplayDialogue("That's it for now!"));
     }
 }

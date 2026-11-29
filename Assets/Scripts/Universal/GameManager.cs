@@ -56,7 +56,6 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         SetSceneVolume(0f);
-        SetCutsceneVolume(CutSceneVolume);
     }
 
     private void OnEnable()
@@ -98,6 +97,8 @@ public class GameManager : MonoBehaviour
             t += Time.deltaTime;
             yield return null;
         }
+        SetSceneVolume(0f);
+        SetCutsceneVolume(CutSceneVolume);
         backScreen.color = Color.black;
         grainScreen.color = GrainScreenColor;
         InCutScene = true;
