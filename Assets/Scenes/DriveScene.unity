@@ -72526,6 +72526,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 505a015d5525e0442ae4a62d5bac304d, type: 3}
     - {fileID: 8300000, guid: 7ffe843b3b9c8d14792d912d39646105, type: 3}
     - {fileID: 8300000, guid: 2802b1a72217c464ea0171ad67e835f7, type: 3}
+  canSwim: 0
+  swimPlayer: {fileID: 0}
   walkSpeed: 1.2
   sprintSpeed: 6
   crouchSpeed: 1.5
@@ -81746,9 +81748,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1cf44b59c53d4d4cac565f5be794aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DriveCar
-  acce: 0.012
-  frict: 0.006
-  maxs: 0.1
   idle: {fileID: 686932409}
   acc: {fileID: 1280776591}
   breaks: {fileID: 1103846367}
