@@ -65,6 +65,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject swimPlayer;
     private float waterHeight = -0.1f;
 
+    [Header("Flashlight")]
+    [SerializeField] private Light flashlight;
+    [SerializeField] private AudioSource flAd;
+
     private AudioSource playerAd;
 
     private CharacterController controller;
@@ -112,7 +116,7 @@ public class PlayerController : MonoBehaviour
     private float groundGravity = -2f;
 
     public float reachRange = 1.5f;
-    private float sensitivity = 25f;
+    private float sensitivity = 30f;
 
     public PlayerCanDo CanDo = new PlayerCanDo();
 
@@ -173,6 +177,12 @@ public class PlayerController : MonoBehaviour
         UpdateSensitivity();
 
         if (GameManager.Instance.InCutScene) return;
+
+        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame && flashlight != null && !flAd.isPlaying)
+        {
+            flashlight.enabled = !flashlight.enabled;
+            flAd.Play();
+        }
 
         GetInput();
         UpdateState();

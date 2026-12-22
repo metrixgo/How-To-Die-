@@ -12,7 +12,7 @@ public class BinaryMovement : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] private Vector3 deltaPosition = Vector3.zero;
-    [SerializeField] private Quaternion deltaRotation = Quaternion.identity;
+    [SerializeField] private Vector3 deltaRotation = Vector3.zero;
     [SerializeField] private Vector3 deltaScale = Vector3.one;
 
     [Header("Sounds")]
@@ -48,7 +48,8 @@ public class BinaryMovement : MonoBehaviour
         Vector3 startScale = transform.localScale;
 
         Vector3 endPosition = startPosition + deltaPosition * (!opened ? 1 : -1);
-        Quaternion endRotation = startRotation * (!opened ? deltaRotation : Quaternion.Inverse(deltaRotation));
+        Quaternion dr = Quaternion.Euler(deltaRotation);
+        Quaternion endRotation = startRotation * (!opened ? dr : Quaternion.Inverse(dr));
         Vector3 endScale = Vector3.Scale(startScale, !opened ? deltaScale :
             new Vector3(1f / deltaScale.x, 1f / deltaScale.y, 1f / deltaScale.z));
 

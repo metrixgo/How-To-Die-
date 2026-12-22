@@ -67164,7 +67164,7 @@ MonoBehaviour:
     DefaultMode: 2
   DefaultBlend:
     Style: 1
-    Time: 1
+    Time: 2
     CustomCurve:
       serializedVersion: 2
       m_Curve: []
@@ -72535,7 +72535,7 @@ MonoBehaviour:
   CanDo:
     Look: 1
     Move: 1
-    Sprint: 0
+    Sprint: 1
     Jump: 0
     Crouch: 0
     Interact: 1
