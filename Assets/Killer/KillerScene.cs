@@ -23,13 +23,23 @@ public class KillerScene : MonoBehaviour
     [Header("Games")]
     [SerializeField] private GameObject key;
     [SerializeField] private AudioClip pickUpKey;
+    [SerializeField] private AudioSource lockDoor;
+    [SerializeField] private GameObject normDoor; 
     [SerializeField] private GameObject revolver;
     [SerializeField] private AudioClip pickUp;
     [SerializeField] private AudioClip shot;
-    [SerializeField] private Animator killer;
+    [SerializeField] private AudioClip blankShot;
+    [SerializeField] private HahaKiller killer;
+    [SerializeField] private GameObject askKiller;
+    [SerializeField] private AudioClip chase1;
+    [SerializeField] private AudioClip chase2;
 
     private GameInput input;
     private InputAction skipAction;
+
+    private bool haveGun = false;
+    private bool trying = false;
+    private bool chasing = false;
 
     private void Awake()
     {
@@ -99,15 +109,67 @@ public class KillerScene : MonoBehaviour
     {
         effectsPlayer.PlayOneShot(pickUpKey);
         Destroy(key);
+        Destroy(lockDoor);
+        normDoor.SetActive(true);
     }
 
     public void PickUpRevolver()
     {
+        haveGun = true;
         effectsPlayer.PlayOneShot(pickUp);
         Destroy(revolver);
     }
 
-    public IEnumerator DisplayDialogue(string speaker, string content)
+    public void TryDoor()
+    {
+        if (!trying)
+        {
+            trying = true;
+            StartCoroutine(TryDoorC());
+        }
+    }
+
+    public void StartChase()
+    {
+        Destroy(askKiller);
+        StartCoroutine(KillerStand());
+    }
+
+    private IEnumerator KillerStand()
+    {
+        focus.SetActive(false);
+        player.CanDo.Move = false;
+        dScreen.SetActive(true);
+        yield return StartCoroutine(DisplayDialogue("You", "...Hello?"));
+        yield return StartCoroutine(DisplayDialogue("", "..."));
+        yield return StartCoroutine(DisplayDialogue("", "......"));
+        yield return StartCoroutine(DisplayDialogue("You", "Hey, are you okay? This is midnight right now, and you can't be here."));
+        yield return StartCoroutine(DisplayDialogue("", "..."));
+        yield return StartCoroutine(DisplayDialogue("", "......"));
+        yield return StartCoroutine(DisplayDialogue("You", "Are you listening to me??? I'm gonna call the-"));
+        dScreen.SetActive(false);
+        focus.SetActive(true);
+        player.CanDo.Move = true;
+        killer.StartChase();
+    }
+
+    private IEnumerator TryDoorC()
+    {
+        lockDoor.Play();
+        yield return new WaitForSeconds(1f);
+        focus.SetActive(false);
+        player.CanDo.Move = false;
+        dScreen.SetActive(true);
+        yield return StartCoroutine(DisplayDialogue("You", "Door is locked... I need to get a key somewhere..."));
+        if(!haveGun)
+            yield return StartCoroutine(DisplayDialogue("You", "...And I better get a gun from the cabinet. I don't think going in there directly is a good idea..."));
+        dScreen.SetActive(false);
+        focus.SetActive(true);
+        player.CanDo.Move = true;
+        trying = false;
+    }
+
+    private IEnumerator DisplayDialogue(string speaker, string content)
     {
         dSpeaker.text = speaker;
         dContent.text = "";
