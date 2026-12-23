@@ -23,7 +23,10 @@ public class KillerScene : MonoBehaviour
     [Header("Games")]
     [SerializeField] private GameObject key;
     [SerializeField] private AudioClip pickUpKey;
-    [SerializeField] private MineKiller killer;
+    [SerializeField] private GameObject revolver;
+    [SerializeField] private AudioClip pickUp;
+    [SerializeField] private AudioClip shot;
+    [SerializeField] private Animator killer;
 
     private GameInput input;
     private InputAction skipAction;
@@ -96,6 +99,12 @@ public class KillerScene : MonoBehaviour
     {
         effectsPlayer.PlayOneShot(pickUpKey);
         Destroy(key);
+    }
+
+    public void PickUpRevolver()
+    {
+        effectsPlayer.PlayOneShot(pickUp);
+        Destroy(revolver);
     }
 
     public IEnumerator DisplayDialogue(string speaker, string content)
