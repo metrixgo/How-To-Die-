@@ -20,6 +20,11 @@ public class KillerScene : MonoBehaviour
     [SerializeField] private PlayerController player;
     [SerializeField] private AudioClip radio;
 
+    [Header("Games")]
+    [SerializeField] private GameObject key;
+    [SerializeField] private AudioClip pickUpKey;
+    [SerializeField] private MineKiller killer;
+
     private GameInput input;
     private InputAction skipAction;
 
@@ -85,6 +90,12 @@ public class KillerScene : MonoBehaviour
         dScreen.SetActive(false);
         focus.SetActive(true);
         player.CanDo.Move = true;
+    }
+
+    public void PickUpKey()
+    {
+        effectsPlayer.PlayOneShot(pickUpKey);
+        Destroy(key);
     }
 
     public IEnumerator DisplayDialogue(string speaker, string content)
