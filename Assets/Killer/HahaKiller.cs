@@ -38,41 +38,43 @@ public class HahaKiller : MonoBehaviour
     private int bullets = 3;
     private bool dead = false;
 
-    private CinemachineBlendDefinition blend;
-
     private void Awake()
     {
         ad = GetComponent<AudioSource>();
         anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
-
-        blend = new CinemachineBlendDefinition(
-            CinemachineBlendDefinition.Styles.EaseInOut,
-            0.1f
-        );
     }
 
     private void Update()
     {
-        if (dead) return;
+        if (dead)
+        {
+            prompt.text = "";
+            return;
+        }
 
         if (chasing)
         {
             agent.isStopped = false;
             agent.SetDestination(player.position);
 
-            if(Vector3.Distance(transform.position, player.position) < 2f)
+            if(Vector3.Distance(transform.position, player.position) < 1f)
             {
                 dead = true;
                 StartCoroutine(Die());
             }
 
-            if (!shot && gotGun && bullets > 0 && Keyboard.current.rKey.wasPressedThisFrame)
+            if (!shot && gotGun && Keyboard.current.rKey.wasPressedThisFrame)
             {
-                effectsPlayer.PlayOneShot(fire);
-                bullets--;
-                if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit hit) && hit.collider.name == "HahaKiller")
-                    Shot();
+                if (bullets > 0)
+                {
+                    effectsPlayer.PlayOneShot(fire);
+                    bullets--;
+                    if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit hit) && hit.collider.name == "HahaKiller")
+                        Shot();
+                }
+                else
+                    effectsPlayer.PlayOneShot(blankShot);
             }
         }
         else
@@ -94,14 +96,23 @@ public class HahaKiller : MonoBehaviour
 
     private IEnumerator Die()
     {
+        yield return new WaitUntil(() => player.gameObject.activeSelf);
         ad.Stop();
         musicPlayer.Stop();
         effectsPlayer.PlayOneShot(jumpscare);
+        brain.DefaultBlend = new CinemachineBlendDefinition(
+            CinemachineBlendDefinition.Styles.EaseInOut,
+            0.1f
+        );
         player.gameObject.SetActive(false);
         jumpscareCam.SetActive(true);
         yield return new WaitForSeconds(0.3f);
         StartCoroutine(GameManager.Instance.EnterCutScene(0f));
         yield return new WaitForSeconds(5f);
+        brain.DefaultBlend = new CinemachineBlendDefinition(
+            CinemachineBlendDefinition.Styles.EaseInOut,
+            0f
+        );
         jumpscareCam.SetActive(false);
         head.SetActive(true);
         yield return StartCoroutine(GameManager.Instance.ExitCutScene(5f));

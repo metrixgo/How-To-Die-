@@ -107,7 +107,7 @@ public class GameManager : MonoBehaviour
     public IEnumerator ExitCutScene(float l)
     {
         InCutScene = false;
-        float t = 0;
+        float t = 0f;
         while (t < l)
         {
             SetSceneVolume(Mathf.Lerp(0f, 1f, t / l));
@@ -130,7 +130,7 @@ public class GameManager : MonoBehaviour
         dialogue.text = "";
         dialogue.color = Color.white;
 
-        float t = 0, gap = 0.05f;
+        float t = 0f, gap = 0.05f;
         int idx = 0;
         while (idx < content.Length)
         {

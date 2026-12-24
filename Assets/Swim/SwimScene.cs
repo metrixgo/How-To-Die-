@@ -62,8 +62,6 @@ public class SwimScene : MonoBehaviour
         dScreen.SetActive(false);
         focus.SetActive(true);
         player.CanDo.Move = true;
-        
-        yield return StartCoroutine(GameManager.Instance.ExitCutScene(0f));
     }
 
     public void DarkenSky()

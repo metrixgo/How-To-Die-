@@ -24,6 +24,7 @@ public class KillerScene : MonoBehaviour
     [SerializeField] private GameObject key;
     [SerializeField] private AudioClip pickUpKey;
     [SerializeField] private AudioSource lockDoor;
+    [SerializeField] private AudioSource lockElevator;
     [SerializeField] private GameObject normDoor; 
     [SerializeField] private GameObject revolver;
     [SerializeField] private AudioClip pickUp;
@@ -37,7 +38,6 @@ public class KillerScene : MonoBehaviour
 
     private bool haveGun = false;
     private bool trying = false;
-    private bool chasing = false;
 
     private void Awake()
     {
@@ -128,6 +128,15 @@ public class KillerScene : MonoBehaviour
         }
     }
 
+    public void TryElevator()
+    {
+        if (!trying)
+        {
+            trying = true;
+            StartCoroutine(TryElevatorC());
+        }
+    }
+
     public void StartChase()
     {
         Destroy(askKiller);
@@ -155,13 +164,27 @@ public class KillerScene : MonoBehaviour
     private IEnumerator TryDoorC()
     {
         lockDoor.Play();
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.1f);
         focus.SetActive(false);
         player.CanDo.Move = false;
         dScreen.SetActive(true);
         yield return StartCoroutine(DisplayDialogue("You", "Door is locked... I need to get a key somewhere..."));
         if(!haveGun)
             yield return StartCoroutine(DisplayDialogue("You", "...And I better get a gun from the cabinet. I don't think going in there directly is a good idea..."));
+        dScreen.SetActive(false);
+        focus.SetActive(true);
+        player.CanDo.Move = true;
+        trying = false;
+    }
+
+    private IEnumerator TryElevatorC()
+    {
+        lockElevator.Play();
+        yield return new WaitForSeconds(0.1f);
+        focus.SetActive(false);
+        player.CanDo.Move = false;
+        dScreen.SetActive(true);
+        yield return StartCoroutine(DisplayDialogue("You", "There's no electricity now..."));
         dScreen.SetActive(false);
         focus.SetActive(true);
         player.CanDo.Move = true;
