@@ -16119,6 +16119,8 @@ MonoBehaviour:
   fire: {fileID: 8300000, guid: d80483d82a7bfab48ba0d4a4145f277c, type: 3}
   blankShot: {fileID: 8300000, guid: 3309628c11aab3e4bb06df9f32073058, type: 3}
   prompt: {fileID: 259662472}
+  ri: {fileID: 1029244404}
+  mat: {fileID: 2100000, guid: 536f526516b0d6c47952cf215b76a1dd, type: 2}
   gotGun: 0
 --- !u!195 &1075975245
 NavMeshAgent:

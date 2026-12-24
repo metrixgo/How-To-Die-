@@ -1,8 +1,11 @@
 using System.Collections;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class HahaKiller : MonoBehaviour
 {
@@ -18,6 +21,12 @@ public class HahaKiller : MonoBehaviour
     [SerializeField] private AudioClip fire;
     [SerializeField] private AudioClip blankShot;
     [SerializeField] private TextMeshProUGUI prompt;
+    [SerializeField] private RawImage ri;
+    [SerializeField] private Material mat;
+    [SerializeField] private CinemachineBrain brain;
+    [SerializeField] private GameObject jumpscareCam;
+    [SerializeField] private GameObject head;
+    [SerializeField] private AudioClip jumpscare;
 
     private AudioSource ad;
     private Animator anim;
@@ -27,20 +36,36 @@ public class HahaKiller : MonoBehaviour
     private bool chasing = false;
     private bool shot = false;
     private int bullets = 3;
+    private bool dead = false;
+
+    private CinemachineBlendDefinition blend;
 
     private void Awake()
     {
         ad = GetComponent<AudioSource>();
         anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
+
+        blend = new CinemachineBlendDefinition(
+            CinemachineBlendDefinition.Styles.EaseInOut,
+            0.1f
+        );
     }
 
     private void Update()
     {
+        if (dead) return;
+
         if (chasing)
         {
             agent.isStopped = false;
             agent.SetDestination(player.position);
+
+            if(Vector3.Distance(transform.position, player.position) < 2f)
+            {
+                dead = true;
+                StartCoroutine(Die());
+            }
 
             if (!shot && gotGun && bullets > 0 && Keyboard.current.rKey.wasPressedThisFrame)
             {
@@ -67,13 +92,31 @@ public class HahaKiller : MonoBehaviour
         StartCoroutine(ShotC());
     }
 
+    private IEnumerator Die()
+    {
+        ad.Stop();
+        musicPlayer.Stop();
+        effectsPlayer.PlayOneShot(jumpscare);
+        player.gameObject.SetActive(false);
+        jumpscareCam.SetActive(true);
+        yield return new WaitForSeconds(0.3f);
+        StartCoroutine(GameManager.Instance.EnterCutScene(0f));
+        yield return new WaitForSeconds(5f);
+        jumpscareCam.SetActive(false);
+        head.SetActive(true);
+        yield return StartCoroutine(GameManager.Instance.ExitCutScene(5f));
+        yield return StartCoroutine(GameManager.Instance.EnterCutScene(2f));
+        SceneManager.LoadScene("TrainScene");
+    }
+
     private IEnumerator StartC()
     {
         ad.Stop();
         musicPlayer.Stop();
         anim.SetBool("Opened", true);
-        yield return new WaitUntil(() => anim.GetCurrentAnimatorStateInfo(0).IsName("DrunkRun"));
         obstacles.SetActive(true);
+        ri.material = mat;
+        yield return new WaitUntil(() => anim.GetCurrentAnimatorStateInfo(0).IsName("DrunkRun"));
         chasing = true;
         ad.clip = chase1;
         ad.Play();
