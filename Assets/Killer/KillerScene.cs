@@ -7,8 +7,8 @@ public class KillerScene : MonoBehaviour
 {
     public AudioSource elevator;
     public Interactable door;
-    private Vector3 midPos = new Vector3(30.1326771f, 17.6422615f, -6.64899731f);
-    private Vector3 downPos = new Vector3(30.1326771f, 3.875f, -6.64899731f);
+    private Vector3 midPos = new Vector3(30.1326771f, 17.6422615f, -6.61999989f);
+    private Vector3 downPos = new Vector3(30.1326771f, 3.875f, -6.61999989f);
     private Vector3 upPos;
 
     [Header("Dialogue")]
@@ -31,8 +31,6 @@ public class KillerScene : MonoBehaviour
     [SerializeField] private AudioClip blankShot;
     [SerializeField] private HahaKiller killer;
     [SerializeField] private GameObject askKiller;
-    [SerializeField] private AudioClip chase1;
-    [SerializeField] private AudioClip chase2;
 
     private GameInput input;
     private InputAction skipAction;
@@ -109,13 +107,14 @@ public class KillerScene : MonoBehaviour
     {
         effectsPlayer.PlayOneShot(pickUpKey);
         Destroy(key);
-        Destroy(lockDoor);
+        Destroy(lockDoor.gameObject);
         normDoor.SetActive(true);
     }
 
     public void PickUpRevolver()
     {
         haveGun = true;
+        killer.gotGun = true;
         effectsPlayer.PlayOneShot(pickUp);
         Destroy(revolver);
     }
@@ -156,7 +155,7 @@ public class KillerScene : MonoBehaviour
     private IEnumerator TryDoorC()
     {
         lockDoor.Play();
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.2f);
         focus.SetActive(false);
         player.CanDo.Move = false;
         dScreen.SetActive(true);
