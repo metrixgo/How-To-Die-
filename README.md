@@ -5,7 +5,7 @@ A game inspired by 8-year-old me and my mom. My first time knowing people will e
 
 In this game, you will explore death and interact with different people. Hope you can enjoy it!
 
-Download link: https://metrixgo.itch.io/how-to-die/download/5xctZLmNLUa84uMqfHkUQESUM_exsE9LpyPJvqtW
+Download: https://metrixgo.itch.io/how-to-die/download/5xctZLmNLUa84uMqfHkUQESUM_exsE9LpyPJvqtW
 
 ## Game Page
 
@@ -25,5 +25,6 @@ This game is not finished yet. More to release in the future!
 | Enter / LMB | Skip dialogues |
 | SHIFT | Sprint (only when available) |
 | C | Crouch (only when available) |
+| F | Flashlight (only when available) |
 | ESC / RMB | Return |
 | Hold ESC | Exit game |
