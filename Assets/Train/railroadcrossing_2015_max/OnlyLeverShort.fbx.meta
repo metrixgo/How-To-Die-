@@ -3,7 +3,12 @@ guid: 9437a53826fbc0044badf200ec913ce6
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: railroadcrossing_mat
+    second: {fileID: 2100000, guid: 64c1d1149b3336f4781d6c89647f00c2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
